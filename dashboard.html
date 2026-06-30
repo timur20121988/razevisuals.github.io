@@ -3,54 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <title>RazeVisuals — Кабинет</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        * { font-family: 'Inter', sans-serif; } body { background: #0a0a0f; }
-        .card { background: #12121a; border: 1px solid #1e1e2a; border-radius: 16px; }
-        .btn-primary { background: linear-gradient(135deg, #FF7B1D, #FF5500); }
-        input { background: #0a0a12; border: 1px solid #1e1e2a; color: #fff; }</style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0a0f; min-height: 100vh; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,123,29,0.05) 0%, transparent 70%); }
+        .card { background: #12121a; border: 1px solid #1e1e2a; border-radius: 16px; padding: 28px; }
+        input { width:100%; padding:14px 16px; background:#0a0a12; border:1.5px solid #1e1e2a; border-radius:12px; color:#fff; font-size:14px; outline:none; }
+        input:focus { border-color:#FF7B1D; box-shadow: 0 0 0 3px rgba(255,123,29,0.15); }
+        .btn { padding:12px 24px; border-radius:10px; font-weight:600; font-size:14px; cursor:pointer; border:none; transition:all 0.2s; }
+        .btn-primary { background:linear-gradient(135deg,#FF7B1D,#FF5500); color:white; }
+        .btn-primary:hover { transform:translateY(-1px); box-shadow:0 8px 30px rgba(255,123,29,0.3); }
+        .container { max-width:600px; margin:0 auto; padding:40px 20px; }
+        .logo { display:flex; align-items:center; gap:12px; }
+        .logo-icon { width:36px; height:36px; background:linear-gradient(135deg,#FF7B1D,#FF5500); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+    </style>
 </head>
-<body class="p-6">
-    <div class="max-w-2xl mx-auto">
+<body>
+    <div class="container">
         <!-- Header -->
-        <div class="flex items-center justify-between mb-8">
-            <div>
-                <h1 class="text-white text-2xl font-bold">RazeVisuals</h1>
-                <p class="text-gray-500 text-sm" id="userDisplay">Загрузка...</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;">
+            <div class="logo">
+                <div class="logo-icon">⚔️</div>
+                <div><span style="color:white;font-size:18px;font-weight:700;">RazeVisuals</span></div>
             </div>
-            <button onclick="logout()" class="text-gray-500 hover:text-white text-sm transition">Выйти</button>
+            <button onclick="logout()" style="background:none;border:none;color:#656571;cursor:pointer;font-size:13px;">Выйти</button>
         </div>
 
-        <!-- Subscription Status -->
-        <div class="card p-6 mb-6">
-            <h2 class="text-white font-semibold mb-4">Подписка</h2>
-            <div id="subStatus" class="text-gray-400 text-sm">Загрузка...</div>
+        <!-- Status -->
+        <div class="card" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <h2 style="color:white;font-size:16px;font-weight:600;">Подписка</h2>
+                <span id="userDisplay" style="color:#656571;font-size:13px;"></span>
+            </div>
+            <div id="subStatus" style="color:#656571;font-size:14px;margin-top:8px;">Загрузка...</div>
         </div>
 
-        <!-- Activate Key -->
-        <div class="card p-6 mb-6">
-            <h2 class="text-white font-semibold mb-4">Активировать ключ</h2>
-            <div id="keyError" class="hidden bg-red-500/10 border-red-500/20 text-red-400 text-sm p-3 rounded-lg mb-3"></div>
-            <div id="keySuccess" class="hidden bg-green-500/10 border-green-500/20 text-green-400 text-sm p-3 rounded-lg mb-3"></div>
-            <div class="flex gap-3">
-                <input type="text" id="keyInput" placeholder="DIV-XXXXXXXX-XXXXXXXX" class="flex-1 rounded-lg px-4 py-3 text-sm outline-none focus:border-orange-500 transition">
-                <button onclick="activateKey()" class="btn-primary text-white px-6 py-3 rounded-lg text-sm font-semibold">Активировать</button>
+        <!-- Key activate -->
+        <div class="card" style="margin-bottom:16px;">
+            <h2 style="color:white;font-size:16px;font-weight:600;margin-bottom:12px;">Активировать ключ</h2>
+            <div id="keyResult" style="display:none;font-size:13px;padding:12px 16px;border-radius:10px;margin-bottom:12px;"></div>
+            <div style="display:flex;gap:10px;">
+                <input type="text" id="keyInput" placeholder="DIV-XXXXXXXX-XXXXXXXX" style="flex:1;">
+                <button onclick="activateKey()" class="btn btn-primary">Активировать</button>
             </div>
         </div>
 
         <!-- Download -->
-        <div class="card p-6">
-            <h2 class="text-white font-semibold mb-2">Лаунчер</h2>
-            <p class="text-gray-500 text-sm mb-4">Скачай лаунчер чтобы начать играть</p>
-            <button onclick="downloadLauncher()" id="dlBtn" class="btn-primary text-white px-6 py-3 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                ⬇ Скачать лаунчер
-            </button>
-            <div id="versionInfo" class="text-gray-600 text-xs mt-3"></div>
+        <div class="card" style="margin-bottom:16px;">
+            <h2 style="color:white;font-size:16px;font-weight:600;margin-bottom:4px;">Лаунчер</h2>
+            <p style="color:#656571;font-size:13px;margin-bottom:16px;">Скачай лаунчер и начни играть</p>
+            <button onclick="downloadLauncher()" class="btn btn-primary">⬇ Скачать лаунчер</button>
+            <div id="versionInfo" style="color:#3a3a4a;font-size:12px;margin-top:12px;"></div>
         </div>
     </div>
 
     <script>
-    const API = window.location.origin + '/api';
+    const API = 'https://razevisuals-api.onrender.com/api';
     const token = localStorage.getItem('token');
     if (!token) window.location.href = 'login.html';
 
@@ -59,22 +67,22 @@
             ...opts,
             headers: { ...opts.headers, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }
         });
+        if (r.status === 401) { localStorage.clear(); window.location.href = 'login.html'; }
         return r.json();
     }
 
     async function load() {
         const d = await api('/auth/profile');
-        document.getElementById('userDisplay').textContent = 'Привет, @' + (d.user?.username || '?');
+        document.getElementById('userDisplay').textContent = '@' + (d.user?.username || '?');
 
         const sub = document.getElementById('subStatus');
         if (d.subscription?.active) {
             const end = new Date(d.subscription.end_date);
-            sub.innerHTML = '<span class="text-green-400">✔ Активна до ' + end.toLocaleDateString('ru-RU') + '</span>';
+            sub.innerHTML = '<span style="color:#22c55e;">✔ Активна до ' + end.toLocaleDateString('ru-RU') + '</span>';
         } else {
-            sub.innerHTML = '<span class="text-red-400">✖ Нет подписки. Активируй ключ ниже</span>';
+            sub.innerHTML = '<span style="color:#ef4444;">✖ Нет подписки. Активируй ключ ниже</span>';
         }
 
-        // Version
         const v = await api('/launcher/version');
         document.getElementById('versionInfo').textContent = 'Текущая версия: ' + (v.version || '?');
     }
@@ -82,24 +90,22 @@
     async function activateKey() {
         const key = keyInput.value.trim();
         if (!key) return;
-        document.getElementById('keyError').classList.add('hidden');
-        document.getElementById('keySuccess').classList.add('hidden');
+        const r = document.getElementById('keyResult');
+        r.style.display = 'none';
 
         const d = await api('/keys/activate', { method: 'POST', body: JSON.stringify({ key }) });
+        r.style.display = 'block';
         if (d.error) {
-            document.getElementById('keyError').textContent = d.error;
-            document.getElementById('keyError').classList.remove('hidden');
+            r.style.cssText = 'background:rgba(255,50,50,0.1);border:1px solid rgba(255,50,50,0.2);color:#ff4444;font-size:13px;padding:12px 16px;border-radius:10px;margin-bottom:12px;';
+            r.textContent = d.error;
         } else {
-            document.getElementById('keySuccess').textContent = '✔ Подписка активирована на ' + d.subscription.duration_days + ' дней!';
-            document.getElementById('keySuccess').classList.remove('hidden');
+            r.style.cssText = 'background:rgba(50,255,50,0.1);border:1px solid rgba(50,255,50,0.2);color:#44ff44;font-size:13px;padding:12px 16px;border-radius:10px;margin-bottom:12px;';
+            r.innerHTML = '✔ Подписка активирована на ' + d.subscription.duration_days + ' дней!';
             load();
         }
     }
 
-    function downloadLauncher() {
-        window.open('https://github.com/divineworld/launcher/releases/latest', '_blank');
-    }
-
+    function downloadLauncher() { window.open('https://github.com/timur20121988/razevisuals-launcher/releases/latest', '_blank'); }
     function logout() { localStorage.clear(); window.location.href = 'index.html'; }
     load();
     </script>

@@ -3,86 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RazeVisuals — Minecraft Client</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>RazeVisuals — Minecraft PvP Client</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        * { font-family: 'Inter', sans-serif; }
-        body { background: #0a0a0f; }
-        .glow { box-shadow: 0 0 40px rgba(255,123,29,0.15); }
-        .btn-primary { background: linear-gradient(135deg, #FF7B1D, #FF5500); transition: all 0.3s; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,123,29,0.35); }
-        .card { background: #12121a; border: 1px solid #1e1e2a; border-radius: 16px; }
-        .gradient-text { background: linear-gradient(135deg, #FF7B1D, #FF5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        * { font-family: 'Inter', sans-serif; margin:0; padding:0; box-sizing:border-box; }
+        body { background:#0a0a0f; color:white; min-height:100vh; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,123,29,0.1) 0%, transparent 70%); }
+        .container { max-width:1100px; margin:0 auto; padding:40px 24px; min-height:100vh; display:flex; flex-direction:column; }
+        nav { display:flex; justify-content:space-between; align-items:center; }
+        .logo { display:flex; align-items:center; gap:10px; }
+        .logo-icon { width:36px; height:36px; background:linear-gradient(135deg,#FF7B1D,#FF5500); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+        .nav-btn { padding:10px 20px; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; border:none; transition:all 0.2s; text-decoration:none; }
+        .nav-btn-primary { background:linear-gradient(135deg,#FF7B1D,#FF5500); color:white; }
+        .nav-btn-primary:hover { transform:translateY(-1px); box-shadow:0 8px 30px rgba(255,123,29,0.3); }
+        .nav-btn-outline { color:#656571; background:transparent; }
+        .nav-btn-outline:hover { color:white; }
+        .hero { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+        .badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,123,29,0.1); border:1px solid rgba(255,123,29,0.2); border-radius:100px; padding:8px 16px; margin-bottom:24px; font-size:13px; color:#FF7B1D; }
+        .badge-dot { width:8px; height:8px; background:#FF7B1D; border-radius:50%; animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+        h1 { font-size:64px; font-weight:900; line-height:1.1; margin-bottom:20px; }
+        .gradient { background:linear-gradient(135deg,#FF7B1D,#FF5500); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .subtitle { color:#656571; font-size:16px; max-width:500px; line-height:1.6; margin-bottom:40px; }
+        .hero-btns { display:flex; gap:12px; }
+        .hero-btn { padding:16px 32px; border-radius:12px; font-weight:600; font-size:15px; cursor:pointer; border:none; transition:all 0.2s; text-decoration:none; }
+        .hero-btn-primary { background:linear-gradient(135deg,#FF7B1D,#FF5500); color:white; box-shadow:0 8px 40px rgba(255,123,29,0.25); }
+        .hero-btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 50px rgba(255,123,29,0.35); }
+        .hero-btn-outline { background:transparent; color:#656571; border:1.5px solid #1e1e2a; }
+        .hero-btn-outline:hover { border-color:#FF7B1D; color:white; }
+        .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:60px; }
+        .feature { background:#12121a; border:1px solid #1e1e2a; border-radius:16px; padding:24px; text-align:left; }
+        .feature-icon { font-size:28px; margin-bottom:12px; }
+        .feature-title { color:white; font-weight:600; font-size:15px; margin-bottom:6px; }
+        .feature-desc { color:#656571; font-size:13px; line-height:1.5; }
+        footer { text-align:center; color:#3a3a4a; font-size:11px; padding:24px 0; }
+        @media (max-width:768px) {
+            h1 { font-size:36px; }
+            .features { grid-template-columns:1fr; }
+            .hero-btns { flex-direction:column; }
+        }
     </style>
 </head>
 <body>
-    <div class="min-h-screen flex flex-col">
-        <!-- Nav -->
-        <nav class="flex items-center justify-between px-8 py-5 max-w-7xl mx-auto w-full">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">DW</div>
-                <span class="text-white font-semibold text-lg">RazeVisuals</span>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">⚔️</div>
+                <span style="font-weight:700;font-size:18px;">RazeVisuals</span>
             </div>
-            <div class="flex items-center gap-4">
-                <a href="login.html" class="text-gray-400 hover:text-white transition text-sm font-medium">Войти</a>
-                <a href="register.html" class="btn-primary text-white px-5 py-2 rounded-lg text-sm font-semibold">Регистрация</a>
+            <div style="display:flex;gap:8px;">
+                <a href="login.html" class="nav-btn nav-btn-outline">Войти</a>
+                <a href="register.html" class="nav-btn nav-btn-primary">Регистрация</a>
             </div>
         </nav>
 
-        <!-- Hero -->
-        <div class="flex-1 flex items-center justify-center px-6">
-            <div class="max-w-4xl mx-auto text-center">
-                <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-6">
-                    <span class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
-                    <span class="text-orange-400 text-sm font-medium">RazeVisuals Client v1.0</span>
+        <div class="hero">
+            <div class="badge">
+                <div class="badge-dot"></div>
+                <span>RazeVisuals Client v1.0 — Готов к бою</span>
+            </div>
+
+            <h1>Minecraft PvP<br><span class="gradient">На новом уровне</span></h1>
+
+            <p class="subtitle">RazeVisuals — эксклюзивный клиент для Minecraft. HWID защита, лаунчер с автообновлениями, система подписок.</p>
+
+            <div class="hero-btns">
+                <a href="register.html" class="hero-btn hero-btn-primary">Начать играть</a>
+                <a href="login.html" class="hero-btn hero-btn-outline">Уже есть аккаунт</a>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">HWID Защита</div>
+                    <div class="feature-desc">Привязка лицензии к железу. Ключ привязан к твоему ПК.</div>
                 </div>
-
-                <h1 class="text-6xl font-extrabold text-white leading-tight mb-6">
-                    Minecraft PvP<br>
-                    <span class="gradient-text">На новом уровне</span>
-                </h1>
-
-                <p class="text-gray-500 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-                    RazeVisuals — эксклюзивный лаунчер и клиент для Minecraft.
-                    Авторизация, защита HWID, автоматические обновления.
-                </p>
-
-                <div class="flex items-center justify-center gap-4">
-                    <a href="register.html" class="btn-primary text-white px-8 py-3.5 rounded-xl text-base font-semibold glow">
-                        Начать играть
-                    </a>
-                    <a href="login.html" class="text-gray-400 border border-gray-800 hover:border-gray-700 px-8 py-3.5 rounded-xl text-base font-semibold transition">
-                        Уже есть аккаунт
-                    </a>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Автообновления</div>
+                    <div class="feature-desc">Лаунчер сам скачивает новые версии клиента.</div>
                 </div>
-
-                <!-- Features -->
-                <div class="grid grid-cols-3 gap-6 mt-20">
-                    <div class="card p-6 text-left">
-                        <div class="text-3xl mb-3">🔒</div>
-                        <h3 class="text-white font-semibold mb-2">HWID Защита</h3>
-                        <p class="text-gray-500 text-sm">Привязка лицензии к железу. Никто не сможет передать ключ.</p>
-                    </div>
-                    <div class="card p-6 text-left">
-                        <div class="text-3xl mb-3">⚡</div>
-                        <h3 class="text-white font-semibold mb-2">Автообновления</h3>
-                        <p class="text-gray-500 text-sm">Лаунчер сам скачивает новые версии клиента.</p>
-                    </div>
-                    <div class="card p-6 text-left">
-                        <div class="text-3xl mb-3">🛡️</div>
-                        <h3 class="text-white font-semibold mb-2">Подписка</h3>
-                        <p class="text-gray-500 text-sm">Гибкая система подписок с генерацией ключей.</p>
-                    </div>
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Система подписок</div>
+                    <div class="feature-desc">Гибкая активация по ключам. Купил ключ — играешь.</div>
                 </div>
             </div>
         </div>
 
-        <!-- Footer -->
-        <footer class="text-center py-6 text-gray-600 text-xs">
-            razevisuals.github.io © 2026 — RazeVisuals Client
-        </footer>
+        <footer>RazeVisuals &copy; 2026</footer>
     </div>
 </body>
 </html>
