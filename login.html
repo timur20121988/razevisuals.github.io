@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>RazeVisuals — Вход</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; } body { background: #0a0a0f; }
+        .card { background: #12121a; border: 1px solid #1e1e2a; border-radius: 16px; }
+        .btn-primary { background: linear-gradient(135deg, #FF7B1D, #FF5500); }
+        input { background: #0a0a12; border: 1px solid #1e1e2a; color: #fff; }</style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div class="card p-8 w-full max-w-sm mx-4">
+        <div class="text-center mb-6">
+            <div class="text-3xl mb-2">⚔️</div>
+            <h1 class="text-white text-2xl font-bold">Вход</h1>
+            <p class="text-gray-500 text-sm mt-1">RazeVisuals</p>
+        </div>
+
+        <div id="error" class="hidden bg-red-500/10 border border-red-500/20 text-red-400 text-sm p-3 rounded-lg mb-4"></div>
+
+        <form id="loginForm" class="flex flex-col gap-4">
+            <input type="text" id="username" placeholder="Логин или Email" class="rounded-lg px-4 py-3 text-sm outline-none focus:border-orange-500 transition" required>
+            <input type="password" id="password" placeholder="Пароль" class="rounded-lg px-4 py-3 text-sm outline-none focus:border-orange-500 transition" required>
+            <button type="submit" class="btn-primary text-white py-3 rounded-lg text-sm font-semibold hover:opacity-90 transition">Войти</button>
+        </form>
+
+        <p class="text-gray-500 text-sm text-center mt-4">
+            Нет аккаунта? <a href="register.html" class="text-orange-500 hover:underline">Регистрация</a>
+        </p>
+    </div>
+
+    <script>
+    const API = window.location.origin + '/api';
+    document.getElementById('loginForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('error');
+        try {
+            const r = await fetch(API + '/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username.value, password: password.value })
+            });
+            const d = await r.json();
+            if (d.error) { err.textContent = d.error; err.classList.remove('hidden'); return; }
+            localStorage.setItem('token', d.token);
+            localStorage.setItem('user', JSON.stringify(d.user));
+            window.location.href = d.user.role === 'admin' ? 'admin/index.html' : 'dashboard.html';
+        } catch(e) { err.textContent = 'Сервер недоступен'; err.classList.remove('hidden'); }
+    };
+    </script>
+</body>
+</html>

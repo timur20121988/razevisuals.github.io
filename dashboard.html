@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>RazeVisuals — Кабинет</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; } body { background: #0a0a0f; }
+        .card { background: #12121a; border: 1px solid #1e1e2a; border-radius: 16px; }
+        .btn-primary { background: linear-gradient(135deg, #FF7B1D, #FF5500); }
+        input { background: #0a0a12; border: 1px solid #1e1e2a; color: #fff; }</style>
+</head>
+<body class="p-6">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-white text-2xl font-bold">RazeVisuals</h1>
+                <p class="text-gray-500 text-sm" id="userDisplay">Загрузка...</p>
+            </div>
+            <button onclick="logout()" class="text-gray-500 hover:text-white text-sm transition">Выйти</button>
+        </div>
+
+        <!-- Subscription Status -->
+        <div class="card p-6 mb-6">
+            <h2 class="text-white font-semibold mb-4">Подписка</h2>
+            <div id="subStatus" class="text-gray-400 text-sm">Загрузка...</div>
+        </div>
+
+        <!-- Activate Key -->
+        <div class="card p-6 mb-6">
+            <h2 class="text-white font-semibold mb-4">Активировать ключ</h2>
+            <div id="keyError" class="hidden bg-red-500/10 border-red-500/20 text-red-400 text-sm p-3 rounded-lg mb-3"></div>
+            <div id="keySuccess" class="hidden bg-green-500/10 border-green-500/20 text-green-400 text-sm p-3 rounded-lg mb-3"></div>
+            <div class="flex gap-3">
+                <input type="text" id="keyInput" placeholder="DIV-XXXXXXXX-XXXXXXXX" class="flex-1 rounded-lg px-4 py-3 text-sm outline-none focus:border-orange-500 transition">
+                <button onclick="activateKey()" class="btn-primary text-white px-6 py-3 rounded-lg text-sm font-semibold">Активировать</button>
+            </div>
+        </div>
+
+        <!-- Download -->
+        <div class="card p-6">
+            <h2 class="text-white font-semibold mb-2">Лаунчер</h2>
+            <p class="text-gray-500 text-sm mb-4">Скачай лаунчер чтобы начать играть</p>
+            <button onclick="downloadLauncher()" id="dlBtn" class="btn-primary text-white px-6 py-3 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
+                ⬇ Скачать лаунчер
+            </button>
+            <div id="versionInfo" class="text-gray-600 text-xs mt-3"></div>
+        </div>
+    </div>
+
+    <script>
+    const API = window.location.origin + '/api';
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'login.html';
+
+    async function api(path, opts = {}) {
+        const r = await fetch(API + path, {
+            ...opts,
+            headers: { ...opts.headers, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }
+        });
+        return r.json();
+    }
+
+    async function load() {
+        const d = await api('/auth/profile');
+        document.getElementById('userDisplay').textContent = 'Привет, @' + (d.user?.username || '?');
+
+        const sub = document.getElementById('subStatus');
+        if (d.subscription?.active) {
+            const end = new Date(d.subscription.end_date);
+            sub.innerHTML = '<span class="text-green-400">✔ Активна до ' + end.toLocaleDateString('ru-RU') + '</span>';
+        } else {
+            sub.innerHTML = '<span class="text-red-400">✖ Нет подписки. Активируй ключ ниже</span>';
+        }
+
+        // Version
+        const v = await api('/launcher/version');
+        document.getElementById('versionInfo').textContent = 'Текущая версия: ' + (v.version || '?');
+    }
+
+    async function activateKey() {
+        const key = keyInput.value.trim();
+        if (!key) return;
+        document.getElementById('keyError').classList.add('hidden');
+        document.getElementById('keySuccess').classList.add('hidden');
+
+        const d = await api('/keys/activate', { method: 'POST', body: JSON.stringify({ key }) });
+        if (d.error) {
+            document.getElementById('keyError').textContent = d.error;
+            document.getElementById('keyError').classList.remove('hidden');
+        } else {
+            document.getElementById('keySuccess').textContent = '✔ Подписка активирована на ' + d.subscription.duration_days + ' дней!';
+            document.getElementById('keySuccess').classList.remove('hidden');
+            load();
+        }
+    }
+
+    function downloadLauncher() {
+        window.open('https://github.com/divineworld/launcher/releases/latest', '_blank');
+    }
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+    load();
+    </script>
+</body>
+</html>
