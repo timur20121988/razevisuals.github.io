@@ -6,51 +6,81 @@
     <title>RazeVisuals — Minecraft PvP Client</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * { font-family: 'Inter', sans-serif; margin:0; padding:0; box-sizing:border-box; }
-        body { background:#0a0a0f; color:white; min-height:100vh; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,123,29,0.1) 0%, transparent 70%); }
-        .container { max-width:1100px; margin:0 auto; padding:40px 24px; min-height:100vh; display:flex; flex-direction:column; }
-        nav { display:flex; justify-content:space-between; align-items:center; }
-        .logo { display:flex; align-items:center; gap:10px; }
-        .logo-icon { width:36px; height:36px; background:linear-gradient(135deg,#FF7B1D,#FF5500); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; }
-        .nav-btn { padding:10px 20px; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; border:none; transition:all 0.2s; text-decoration:none; }
-        .nav-btn-primary { background:linear-gradient(135deg,#FF7B1D,#FF5500); color:white; }
-        .nav-btn-primary:hover { transform:translateY(-1px); box-shadow:0 8px 30px rgba(255,123,29,0.3); }
-        .nav-btn-outline { color:#656571; background:transparent; }
-        .nav-btn-outline:hover { color:white; }
-        .hero { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
-        .badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,123,29,0.1); border:1px solid rgba(255,123,29,0.2); border-radius:100px; padding:8px 16px; margin-bottom:24px; font-size:13px; color:#FF7B1D; }
-        .badge-dot { width:8px; height:8px; background:#FF7B1D; border-radius:50%; animation:pulse 2s infinite; }
-        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-        h1 { font-size:64px; font-weight:900; line-height:1.1; margin-bottom:20px; }
-        .gradient { background:linear-gradient(135deg,#FF7B1D,#FF5500); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-        .subtitle { color:#656571; font-size:16px; max-width:500px; line-height:1.6; margin-bottom:40px; }
-        .hero-btns { display:flex; gap:12px; }
-        .hero-btn { padding:16px 32px; border-radius:12px; font-weight:600; font-size:15px; cursor:pointer; border:none; transition:all 0.2s; text-decoration:none; }
-        .hero-btn-primary { background:linear-gradient(135deg,#FF7B1D,#FF5500); color:white; box-shadow:0 8px 40px rgba(255,123,29,0.25); }
-        .hero-btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 50px rgba(255,123,29,0.35); }
-        .hero-btn-outline { background:transparent; color:#656571; border:1.5px solid #1e1e2a; }
-        .hero-btn-outline:hover { border-color:#FF7B1D; color:white; }
-        .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:60px; }
-        .feature { background:#12121a; border:1px solid #1e1e2a; border-radius:16px; padding:24px; text-align:left; }
-        .feature-icon { font-size:28px; margin-bottom:12px; }
-        .feature-title { color:white; font-weight:600; font-size:15px; margin-bottom:6px; }
-        .feature-desc { color:#656571; font-size:13px; line-height:1.5; }
-        footer { text-align:center; color:#3a3a4a; font-size:11px; padding:24px 0; }
-        @media (max-width:768px) {
-            h1 { font-size:36px; }
-            .features { grid-template-columns:1fr; }
-            .hero-btns { flex-direction:column; }
-        }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{
+    background:#0a0a0f;color:#fff;overflow-x:hidden;
+    background-image:
+        radial-gradient(ellipse 80% 60% at 50% -20%, rgba(255,123,29,0.12) 0%, transparent 100%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(255,123,29,0.05) 0%, transparent 100%);
+}
+.container{max-width:1100px;margin:0 auto;padding:24px;min-height:100vh;display:flex;flex-direction:column;}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#FF7B1D,#FF5500);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 20px rgba(255,123,29,0.3);}
+.logo-text{font-weight:800;font-size:18px;letter-spacing:-0.5px;}
+.logo-text span{color:#FF7B1D;}
+.nav-links{display:flex;gap:8px;}
+.nav-btn{padding:10px 22px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;border:none;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.nav-btn-primary{background:linear-gradient(135deg,#FF7B1D,#FF5500);color:#fff;box-shadow:0 4px 20px rgba(255,123,29,0.25);}
+.nav-btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,123,29,0.4);}
+.nav-btn-outline{color:#888;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);}
+.nav-btn-outline:hover{color:#fff;border-color:rgba(255,255,255,0.15);}
+
+/* HERO */
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 0;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,123,29,0.1);border:1px solid rgba(255,123,29,0.2);border-radius:100px;padding:8px 18px;margin-bottom:28px;font-size:13px;font-weight:500;color:#FF7B1D;}
+.badge-dot{width:8px;height:8px;background:#FF7B1D;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.2;}}
+h1{font-size:72px;font-weight:900;line-height:1.05;margin-bottom:16px;letter-spacing:-2px;}
+.gradient-text{background:linear-gradient(135deg,#FF7B1D,#FF5500,#FF7B1D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gradientMove 3s ease infinite;}
+@keyframes gradientMove{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.subtitle{color:#656571;font-size:16px;max-width:480px;line-height:1.7;margin-bottom:40px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.hero-btn{padding:16px 36px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;border:none;transition:all 0.3s;text-decoration:none;}
+.hero-btn-primary{background:linear-gradient(135deg,#FF7B1D,#FF5500);color:#fff;box-shadow:0 8px 40px rgba(255,123,29,0.3);}
+.hero-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 50px rgba(255,123,29,0.45);}
+.hero-btn-secondary{background:rgba(255,255,255,0.05);color:#aaa;border:1px solid rgba(255,255,255,0.08);}
+.hero-btn-secondary:hover{color:#fff;border-color:rgba(255,255,255,0.2);transform:translateY(-2px);}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:80px;width:100%;}
+.feature-card{background:linear-gradient(135deg,rgba(18,18,26,0.8),rgba(18,18,26,0.4));backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:28px;text-align:left;transition:all 0.3s;}
+.feature-card:hover{border-color:rgba(255,123,29,0.2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.feature-icon{font-size:32px;margin-bottom:16px;display:inline-block;background:rgba(255,123,29,0.1);padding:12px;border-radius:12px;line-height:1;}
+.feature-title{color:#fff;font-weight:600;font-size:16px;margin-bottom:8px;}
+.feature-desc{color:#656571;font-size:13px;line-height:1.6;}
+
+/* FOOTER */
+footer{text-align:center;color:#2a2a35;font-size:12px;padding:32px 0;border-top:1px solid rgba(255,255,255,0.03);margin-top:40px;}
+
+/* ANIMATED BG */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-1;}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(255,123,29,0.06),transparent 70%);top:-200px;left:-200px;animation:orbFloat 20s ease-in-out infinite;}
+.orb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,85,0,0.04),transparent 70%);bottom:-100px;right:-100px;animation:orbFloat 25s ease-in-out infinite reverse;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,40px);}}
+
+@media(max-width:768px){
+    h1{font-size:38px;letter-spacing:-1px;}
+    .features{grid-template-columns:1fr;}
+    .hero-btns{flex-direction:column;width:100%;}
+    .hero-btn{width:100%;text-align:center;}
+    nav{flex-direction:column;gap:16px;}
+}
     </style>
 </head>
 <body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
     <div class="container">
         <nav>
             <div class="logo">
                 <div class="logo-icon">⚔️</div>
-                <span style="font-weight:700;font-size:18px;">RazeVisuals</span>
+                <span class="logo-text"><span>Raze</span>Visuals</span>
             </div>
-            <div style="display:flex;gap:8px;">
+            <div class="nav-links">
                 <a href="login.html" class="nav-btn nav-btn-outline">Войти</a>
                 <a href="register.html" class="nav-btn nav-btn-primary">Регистрация</a>
             </div>
@@ -59,38 +89,38 @@
         <div class="hero">
             <div class="badge">
                 <div class="badge-dot"></div>
-                <span>RazeVisuals Client v1.0 — Готов к бою</span>
+                <span>RazeVisuals v1.0 — Готов к бою</span>
             </div>
 
-            <h1>Minecraft PvP<br><span class="gradient">На новом уровне</span></h1>
+            <h1>Minecraft PvP<br><span class="gradient-text">На новом уровне</span></h1>
 
-            <p class="subtitle">RazeVisuals — эксклюзивный клиент для Minecraft. HWID защита, лаунчер с автообновлениями, система подписок.</p>
+            <p class="subtitle">Эксклюзивный клиент с HWID защитой, лаунчером и системой подписок. Всё что нужно для тотального доминирования.</p>
 
             <div class="hero-btns">
-                <a href="register.html" class="hero-btn hero-btn-primary">Начать играть</a>
-                <a href="login.html" class="hero-btn hero-btn-outline">Уже есть аккаунт</a>
+                <a href="register.html" class="hero-btn hero-btn-primary">⚔️ Начать играть</a>
+                <a href="login.html" class="hero-btn hero-btn-secondary">Уже есть аккаунт</a>
             </div>
 
             <div class="features">
-                <div class="feature">
+                <div class="feature-card">
                     <div class="feature-icon">🔒</div>
                     <div class="feature-title">HWID Защита</div>
-                    <div class="feature-desc">Привязка лицензии к железу. Ключ привязан к твоему ПК.</div>
+                    <div class="feature-desc">Лицензия привязывается к твоему железу. Никакой передачи ключей.</div>
                 </div>
-                <div class="feature">
+                <div class="feature-card">
                     <div class="feature-icon">⚡</div>
                     <div class="feature-title">Автообновления</div>
-                    <div class="feature-desc">Лаунчер сам скачивает новые версии клиента.</div>
+                    <div class="feature-desc">Лаунчер сам следит за версиями и обновляет клиент.</div>
                 </div>
-                <div class="feature">
+                <div class="feature-card">
                     <div class="feature-icon">🛡️</div>
-                    <div class="feature-title">Система подписок</div>
-                    <div class="feature-desc">Гибкая активация по ключам. Купил ключ — играешь.</div>
+                    <div class="feature-title">Подписки</div>
+                    <div class="feature-desc">Гибкая система ключей. Активировал и играешь.</div>
                 </div>
             </div>
         </div>
 
-        <footer>RazeVisuals &copy; 2026</footer>
+        <footer>RazeVisuals © 2026</footer>
     </div>
 </body>
 </html>
